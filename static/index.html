@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060817">
+  <meta name="description" content="イベンターノートの参加記録を、年ごとに振り返る非公式ツール。">
+  <title>Eventernote Yearbook | 参戦記録の年間振り返り</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Yearbook トップ">
+      <span class="brand-mark">Y</span>
+      <span>OSHI-KATSU <b>YEARBOOK</b></span>
+    </a>
+    <nav class="top-nav" aria-label="ページ内メニュー">
+      <a href="#summary">年間サマリー</a>
+      <a href="#ranking">ランキング</a>
+      <a href="#events">イベント一覧</a>
+    </nav>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR LIVE HISTORY, IN ONE PLACE</div>
+      <h1>一年の参戦記録を、<br><span>思い出のかたちに。</span></h1>
+      <p class="hero-copy">イベンターノートのユーザーIDを入力するだけ。<br class="pc-only">イベント参加数や会場、出演者をまとめて振り返れます。</p>
+      <div class="hero-tags"><span>NO ACCOUNT REQUIRED</span><span>FREE</span><span>UNOFFICIAL TOOL</span></div>
+    </section>
+
+    <section class="lookup-panel panel" aria-labelledby="lookup-title">
+      <div class="section-kicker">START YOUR RECAP</div>
+      <div class="lookup-heading">
+        <div>
+          <h2 id="lookup-title">イベンターノートのIDを入力</h2>
+          <p>プロフィールURLをそのまま貼り付けても使えます。</p>
+        </div>
+        <span class="step-number">01</span>
+      </div>
+      <form id="lookup-form" class="lookup-form">
+        <label class="sr-only" for="user-id">イベンターノートのユーザーID</label>
+        <div class="input-wrap"><span class="input-prefix">eventernote.com/users/</span><input id="user-id" name="user-id" autocomplete="off" placeholder="例：ayu_11039" maxlength="120" required></div>
+        <button id="load-button" class="primary-button" type="submit"><span>年間記録をまとめる</span><b aria-hidden="true">→</b></button>
+      </form>
+      <div class="lookup-note"><span class="note-icon">i</span>公開プロフィールの情報を読み込みます。パスワードやログイン情報は不要です。</div>
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="result-toolbar">
+        <div class="profile-line">
+          <div class="avatar-mark" aria-hidden="true">✦</div>
+          <div><span class="muted-label">EVENTERNOTE USER</span><strong id="profile-name">—</strong><a id="profile-link" href="#" target="_blank" rel="noopener">プロフィールを開く ↗</a></div>
+        </div>
+        <div class="year-picker-wrap"><label for="year-select">振り返る年</label><select id="year-select"></select></div>
+      </div>
+
+      <section id="summary" class="section-block">
+        <div class="section-title-row"><div><div class="section-kicker">YEAR IN REVIEW</div><h2><span id="heading-year">2026</span><span class="title-suffix">年の参戦記録</span></h2></div><span class="section-index">01 / OVERVIEW</span></div>
+        <div class="stats-grid">
+          <article class="stat-card stat-main"><span class="stat-label">参戦済みイベント</span><div class="stat-value" id="stat-attended">—</div><span class="stat-unit">EVENTS</span><span class="stat-decoration">✦</span></article>
+          <article class="stat-card"><span class="stat-label">イベント開催日数</span><div class="stat-value" id="stat-days">—</div><span class="stat-unit">DAYS</span></article>
+          <article class="stat-card"><span class="stat-label">訪れた会場</span><div class="stat-value" id="stat-venues">—</div><span class="stat-unit">VENUES</span></article>
+          <article class="stat-card"><span class="stat-label">出会った出演者</span><div class="stat-value" id="stat-performers">—</div><span class="stat-unit">ARTISTS</span></article>
+        </div>
+        <div class="substats-row"><div><span>これからの予定</span><strong id="stat-upcoming">—</strong><small>件</small></div><div><span>イベンターノート登録総数</span><strong id="stat-total">—</strong><small>件</small></div><div><span>この年のデータ取得</span><strong id="stat-fetched">—</strong><small>件</small></div></div>
+
+        <div class="feature-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><span class="section-kicker">MONTHLY ACTIVITY</span><h3>月別の参戦数</h3></div><span class="small-caption">参戦済み</span></div>
+            <div id="monthly-chart" class="monthly-chart" aria-label="月別イベント参加数"></div>
+            <div class="chart-foot"><span>JAN</span><span>DEC</span></div>
+          </article>
+          <article class="panel highlight-panel">
+            <div class="panel-heading"><div><span class="section-kicker">YEAR HIGHLIGHT</span><h3>今年のハイライト</h3></div><span class="sparkle">✧</span></div>
+            <div class="highlight-list">
+              <div><span class="highlight-icon">✦</span><div><small>最も参戦した月</small><strong id="highlight-month">—</strong></div></div>
+              <div><span class="highlight-icon">⌖</span><div><small>最も訪れた会場</small><strong id="highlight-venue">—</strong></div></div>
+              <div><span class="highlight-icon">♫</span><div><small>最も多く見た出演者</small><strong id="highlight-artist">—</strong></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="ranking" class="section-block">
+        <div class="section-title-row"><div><div class="section-kicker">YOUR FAVORITES</div><h2>参戦データランキング</h2></div><span class="section-index">02 / RANKING</span></div>
+        <div class="ranking-grid">
+          <article class="panel ranking-panel"><div class="panel-heading"><div><span class="section-kicker">TOP ARTISTS</span><h3>出演者ランキング</h3></div><span class="rank-symbol">A</span></div><ol id="artist-ranking" class="ranking-list"></ol></article>
+          <article class="panel ranking-panel"><div class="panel-heading"><div><span class="section-kicker">TOP VENUES</span><h3>会場ランキング</h3></div><span class="rank-symbol">V</span></div><ol id="venue-ranking" class="ranking-list"></ol></article>
+        </div>
+      </section>
+
+      <section id="events" class="section-block">
+        <div class="section-title-row"><div><div class="section-kicker">YOUR EVENT ARCHIVE</div><h2>イベント一覧</h2><p class="section-description">一覧は必要な分だけ表示します。件数が多くても画面が長くなりすぎません。</p></div><span class="section-index">03 / ARCHIVE</span></div>
+        <div class="panel archive-panel">
+          <div class="archive-controls">
+            <div class="filter-tabs" role="group" aria-label="イベントの種類"><button type="button" class="filter-tab active" data-filter="attended">参戦済み</button><button type="button" class="filter-tab" data-filter="upcoming">予定</button><button type="button" class="filter-tab" data-filter="all">すべて</button></div>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="event-search" type="search" placeholder="イベント・会場・出演者を検索"></label>
+          </div>
+          <div class="archive-meta"><span id="archive-count">0件</span><span>1ページ15件表示</span></div>
+          <div id="event-list" class="event-list"></div>
+          <div class="pagination"><button id="prev-page" type="button" disabled>← 前へ</button><span id="page-label">1 / 1</span><button id="next-page" type="button" disabled>次へ →</button></div>
+        </div>
+      </section>
+
+      <section class="share-panel panel">
+        <div><div class="section-kicker">KEEP THE MEMORIES</div><h2>一年の記録を残そう。</h2><p>振り返り画像やイベント一覧を保存できます。</p></div>
+        <div class="share-actions"><button id="save-image" class="primary-button" type="button">振り返り画像を保存 <span>↗</span></button><button id="save-csv" class="secondary-button" type="button">CSVで保存 ↓</button></div>
+      </section>
+      <div id="warnings" class="warnings" hidden></div>
+    </section>
+
+    <footer class="footer"><span>OSHI-KATSU YEARBOOK</span><p>本ツールはイベンターノートの非公式ツールです。取得データはこの画面の表示・集計にのみ使用します。</p><a href="https://www.eventernote.com/" target="_blank" rel="noopener">Eventernote ↗</a></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
