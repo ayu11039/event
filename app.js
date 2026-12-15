@@ -62,7 +62,7 @@
   const requestCache = new Map();
   let lastRequestAt = 0;
 
-  const clean = (value) => String(value || '').replace(/\\s+/g, ' ').trim();
+  const clean = (value) => String(value || '').replace(/\s+/g, ' ').trim();
 
   async function fetchPage(url) {
     const cached = requestCache.get(url);
@@ -95,12 +95,12 @@
     if (titleMatch) displayName = clean(titleMatch[1]);
     if (displayName === userId) {
       for (const heading of doc.querySelectorAll('h1,h2,h3')) {
-        const match = clean(heading.textContent).match(/([^\\s]+)さんの参加イベント一覧/);
+        const match = clean(heading.textContent).match(/([^\s]+)さんの参加イベント一覧/);
         if (match) { displayName = match[1]; break; }
       }
     }
     const pageText = clean(doc.body?.textContent);
-    const totalMatch = pageText.match(/参加イベント一覧\\s*[（(]\\s*(\\d+)/);
+    const totalMatch = pageText.match(/参加イベント一覧\s*[（(]\s*(\d+)/);
     const months = {};
     const years = new Set();
     for (const anchor of doc.querySelectorAll('a[href]')) {
@@ -112,7 +112,7 @@
       years.add(year);
       if (parsed.searchParams.has('month')) {
         const month = Number(parsed.searchParams.get('month'));
-        const count = clean(anchor.textContent).match(/\\d+/);
+        const count = clean(anchor.textContent).match(/\d+/);
         if (month >= 1 && month <= 12 && count) months[`${year}-${month}`] = Number(count[0]);
       }
     }
@@ -124,7 +124,7 @@
     const found = [];
     for (const heading of doc.querySelectorAll('h4 a[href], h3 a[href]')) {
       const href = new URL(heading.getAttribute('href'), EVENTERNOTE).href;
-      const idMatch = href.match(/\\/events\\/(\\d+)/);
+      const idMatch = href.match(/\/events\/(\d+)/);
       const title = clean(heading.textContent);
       if (!idMatch || !title) continue;
       let node = heading;
@@ -133,17 +133,17 @@
         node = node.parentElement;
         if (!node) break;
         const candidate = clean(node.textContent);
-        if (/20\\d{2}-\\d{2}-\\d{2}/.test(candidate) && (candidate.includes('会場') || candidate.includes('開演'))) {
+        if (/20\d{2}-\d{2}-\d{2}/.test(candidate) && (candidate.includes('会場') || candidate.includes('開演'))) {
           blockText = candidate;
           break;
         }
       }
       if (!blockText || !node) continue;
-      const dateMatch = blockText.match(/(20\\d{2})-(\\d{2})-(\\d{2})/);
+      const dateMatch = blockText.match(/(20\d{2})-(\d{2})-(\d{2})/);
       if (!dateMatch) continue;
       const date = dateMatch.slice(1).join('-');
-      const venueMatch = blockText.match(/会場\\s*[:：]\\s*(.+?)(?=\\s+開場|\\s+開演|\\s+終演|\\s+出演者|$)/);
-      const timeMatch = blockText.match(/開場\\s*([^\\s]+).*?開演\\s*([^\\s]+).*?終演\\s*([^\\s]+)/);
+      const venueMatch = blockText.match(/会場\s*[:：]\s*(.+?)(?=\s+開場|\s+開演|\s+終演|\s+出演者|$)/);
+      const timeMatch = blockText.match(/開場\s*([^\s]+).*?開演\s*([^\s]+).*?終演\s*([^\s]+)/);
       const performers = [];
       for (const link of node.querySelectorAll('a[href]')) {
         const path = new URL(link.getAttribute('href'), EVENTERNOTE).pathname;
